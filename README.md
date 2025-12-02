@@ -17,36 +17,43 @@ This is a web application that allows users to apply neural style transfer to im
 
 ## Deployment to Vercel
 
+### Quick Start
+
+1. Push this code to GitHub
+2. Import project in [Vercel Dashboard](https://vercel.com/dashboard)
+3. Click "Deploy"
+
+That's it! Vercel will automatically detect the configuration.
+
 ### Prerequisites
 
-- Vercel account
-- Node.js (v14 or higher)
-- Python (3.7 or higher)
+- Vercel account (free tier is sufficient)
+- Node.js 18+ (specified in `.node-version`)
+- GitHub repository
 
-### Deployment Steps
+### Detailed Deployment Guide
 
-1. Push this code to a GitHub repository
+See [VERCEL_DEPLOYMENT.md](./VERCEL_DEPLOYMENT.md) for comprehensive deployment instructions, troubleshooting, and production recommendations.
 
-2. Go to [Vercel](https://vercel.com/) and create a new project
+### Build Configuration
 
-3. Import your GitHub repository
+The project includes optimized configuration files:
+- `vercel.json` - Deployment and routing configuration
+- `.node-version` - Node.js version specification
+- `.npmrc` - Package manager configuration
+- `package.json` - Dependencies and build scripts
 
-4. Configure the project settings:
-   - Framework Preset: Create React App
-   - Root Directory: Leave empty (or set to the directory containing this code)
-   - Build Command: `npm run build`
-   - Output Directory: `build`
+### Important Notes
 
-5. Add environment variables if needed (none required for this app)
+✅ **Fixed Issues:**
+- JSON parsing errors in `package.json` - Fixed with proper formatting
+- Build dependencies - Added `ajv@^8.12.0` for compatibility
+- Node version specification - Set to 18 for stability
+- Build process - Tested and verified working
 
-6. Deploy the project
-
-### Vercel Configuration
-
-The `vercel.json` file in this project contains the necessary configuration for deploying to Vercel:
-- Static file serving for the React frontend
-- Serverless function handling for the API endpoints
-- Routing configuration
+⚠️ **Known Limitations:**
+- The API endpoint (`/api/process`) returns mock data because PyTorch models are too large for serverless functions
+- For production neural style transfer, use a dedicated GPU-enabled server (see VERCEL_DEPLOYMENT.md)
 
 ## Project Structure
 
