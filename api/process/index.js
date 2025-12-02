@@ -1,9 +1,6 @@
-import fs from 'fs-extra';
-import path from 'path';
-
 export const config = {
   api: {
-    bodyParser: false,
+    bodyParser: true,
   },
 };
 
@@ -18,13 +15,8 @@ export default async function handler(req, res) {
   // heavy computational tasks.
   
   try {
-    // Parse form data manually
-    const buffers = [];
-    for await (const chunk of req) {
-      buffers.push(chunk);
-    }
-    
-    const formData = Buffer.concat(buffers).toString();
+    // Get the data from the request body
+    const { contentImage, styleImage, contentUrl, styleUrl } = req.body;
     
     // Simulate processing delay
     await new Promise(resolve => setTimeout(resolve, 2000));

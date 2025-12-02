@@ -39,7 +39,6 @@ function App() {
     }
   };
 
-<<<<<<< HEAD
   // Convert file to base64
   const fileToBase64 = (file) => {
     return new Promise((resolve, reject) => {
@@ -50,8 +49,6 @@ function App() {
     });
   };
 
-=======
->>>>>>> 43601afac178fbb9fa79b9029f972bd58d4e31bb
   // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -59,7 +56,6 @@ function App() {
     setError('');
     setResultImage(null);
 
-<<<<<<< HEAD
     try {
       let contentImageBase64 = null;
       let styleImageBase64 = null;
@@ -87,32 +83,6 @@ function App() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(requestData),
-=======
-    const formData = new FormData();
-
-    // Add content data
-    if (contentMethod === 'upload' && contentFile) {
-      formData.append('content', contentFile);
-    } else if (contentMethod === 'url' && contentUrl) {
-      formData.append('contentUrl', contentUrl);
-    }
-
-    // Add style data
-    if (styleMethod === 'upload' && styleFile) {
-      formData.append('style', styleFile);
-    } else if (styleMethod === 'url' && styleUrl) {
-      formData.append('styleUrl', styleUrl);
-    }
-
-    // Add method types
-    formData.append('contentType', contentMethod);
-    formData.append('styleType', styleMethod);
-
-    try {
-      const response = await fetch('http://localhost:5000/api/process', {
-        method: 'POST',
-        body: formData,
->>>>>>> 43601afac178fbb9fa79b9029f972bd58d4e31bb
       });
 
       const data = await response.json();
@@ -123,11 +93,7 @@ function App() {
         setError(data.error || 'Failed to process images');
       }
     } catch (err) {
-<<<<<<< HEAD
       setError('Network error. Please try again.');
-=======
-      setError('Network error. Please make sure the server is running.');
->>>>>>> 43601afac178fbb9fa79b9029f972bd58d4e31bb
       console.error('Error:', err);
     } finally {
       setIsLoading(false);
